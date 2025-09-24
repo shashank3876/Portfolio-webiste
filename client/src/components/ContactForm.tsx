@@ -50,28 +50,43 @@ export function ContactForm() {
     setIsSubmitting(true);
 
     try {
-      // Using Formspree (users should replace with their own endpoint)
-      const formspreeEndpoint = process.env.VITE_FORMSPREE_ENDPOINT || "https://formspree.io/f/your-form-id";
+      // Demo mode - simulate API call with delay
+      const formspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
       
-      const response = await fetch(formspreeEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      if (formspreeEndpoint && formspreeEndpoint !== "https://formspree.io/f/your-form-id") {
+        // Real Formspree endpoint exists
+        const response = await fetch(formspreeEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
 
-      if (response.ok) {
+        if (response.ok) {
+          setIsSuccess(true);
+          setFormData({ name: "", email: "", subject: "", message: "" });
+          toast({
+            title: "Message sent successfully!",
+            description: "Thank you for your message. I'll get back to you soon.",
+          });
+          
+          setTimeout(() => setIsSuccess(false), 3000);
+        } else {
+          throw new Error("Failed to send message");
+        }
+      } else {
+        // Demo mode - simulate successful submission
+        await new Promise(resolve => setTimeout(resolve, 2000)); // Show loading for 2 seconds
+        
         setIsSuccess(true);
         setFormData({ name: "", email: "", subject: "", message: "" });
         toast({
-          title: "Message sent successfully!",
-          description: "Thank you for your message. I'll get back to you soon.",
+          title: "Demo mode: Message sent successfully!",
+          description: "This is a demo. Configure VITE_FORMSPREE_ENDPOINT for real email sending.",
         });
         
         setTimeout(() => setIsSuccess(false), 3000);
-      } else {
-        throw new Error("Failed to send message");
       }
     } catch (error) {
       toast({
