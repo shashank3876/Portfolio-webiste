@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { LottieAnimation, loadingAnimation, successAnimation } from "./LottieAnimation";
 
 interface FormData {
   name: string;
@@ -187,12 +188,20 @@ export function ContactForm() {
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <LottieAnimation 
+                  animationData={loadingAnimation} 
+                  className="mr-2 w-4 h-4" 
+                  loop={true} 
+                />
                 Sending...
               </>
             ) : isSuccess ? (
               <>
-                <CheckCircle className="mr-2 h-4 w-4" />
+                <LottieAnimation 
+                  animationData={successAnimation} 
+                  className="mr-2 w-4 h-4" 
+                  loop={false} 
+                />
                 Sent Successfully!
               </>
             ) : (
