@@ -1,0 +1,145 @@
+Build a production-ready portfolio website using React + Vite (or Next.js if you prefer SSR) with Tailwind CSS for styling and Framer Motion for animations. Add rich visuals: a Three.js/React-Three-Fiber animated hero background (or a particle background), Lottie animations for micro-interactions, and subtle CSS parallax. The site should be fully responsive, accessible, and optimized for performance and SEO. Deliver a finished project that can run in Replit and be deployed easily.
+
+Features & Pages
+
+Home / Hero
+
+Full-screen hero with: profile photo (rounded), short tagline, call-to-action buttons (View Projects, Contact), and a typewriter subtitle that cycles 2–3 lines (e.g., “Backend Developer · Golang · Docker”).
+
+Animated visual in the background — choose either: (A) Three.js canvas with a simple rotating 3D mesh or particles, or (B) lightweight particle/gradient animation.
+
+Entrance animations (fade/slide) for hero text using Framer Motion.
+
+About
+
+Short bio, timeline / experience cards, animated skill bars or radial charts that animate on scroll.
+
+Link to downloadable resume (PDF).
+
+Projects
+
+Grid of project cards with image/video thumbnail, short description, tech tags, and links (GitHub / Live Demo).
+
+Click opens a modal or route with more details and an animated screenshot carousel or code snippet preview.
+
+Filter by tech (Golang, React, Docker, Blockchain).
+
+Blog or Notes (optional)
+
+Simple list of posts with reading time, tags, and search.
+
+Contact
+
+Contact form (name, email, message) that uses Formspree or a simple Replit server endpoint to send email.
+
+Social links (GitHub, LinkedIn, Peerlist), and an animated map or small Lottie icon.
+
+Footer
+
+Minimal with copyright, small nav, and theme toggle.
+
+Design & UX
+
+Use Tailwind CSS and a modern minimal color palette (dark accent + soft pastels). Make theme toggle (light/dark) persistent in localStorage.
+
+Desktop: 3-column grid for projects; Mobile: single column, stacked.
+
+Use Framer Motion for:
+
+Entrance and staggered list animations.
+
+Hover lift / subtle scale for cards and buttons.
+
+Route transitions (fade + slide).
+
+Use Lottie for at least two micro-animations (loading, button success).
+
+Add accessible skip links, semantic HTML, keyboard navigation, and aria labels.
+
+Performance & Build
+
+Code-splitting: lazy-load project detail modals and 3D canvas component.
+
+Optimize images: include WebP fallbacks; use blur-up placeholder technique.
+
+Keep initial JS bundle small — prefer lightweight libs. If Three.js is used, lazy-load it after hero text is visible.
+
+Add meta tags (title, description, open graph, Twitter card), canonical link, and structured data (JSON-LD) for the person.
+
+Dev & Tooling
+
+Vite React template + Tailwind.
+
+Install packages: framer-motion, three, @react-three/fiber, lottie-react, react-router-dom (or use file-based routes for Next.js), clsx.
+
+Provide package.json scripts: dev, build, preview, format (Prettier), lint (ESLint).
+
+Include .replit config and replit.nix or node config so it runs with npm run dev.
+
+Create a README.md with run & deploy instructions and notes about editing content.
+
+Repo structure
+
+/public
+  /assets (images, lottie JSON)
+src/
+  main.jsx
+  App.jsx
+  index.css (Tailwind)
+  /components
+    Hero.jsx
+    AnimatedBackground.jsx
+    ProjectCard.jsx
+    Modal.jsx
+    ContactForm.jsx
+  /pages
+    Home.jsx
+    About.jsx
+    Projects.jsx
+    Contact.jsx
+  /data
+    projects.js
+    social.js
+
+
+Content placeholders
+
+Provide sample content: 4 projects (title, description, techs, repo link, demo link), short bio paragraph, top skills and proficiency percentages, and social links.
+
+Use placeholder images (generated or unsplash) and a sample profile photo.
+
+Accessibility & Testing
+
+Ensure color contrast passes WCAG AA.
+
+Add alt text to images.
+
+Include a11y linting suggestions in README and sample tests (Jest or Vitest) for critical components (e.g., ProjectCard renders).
+
+Deliverables
+
+Fully working Replit project that starts with npm run dev.
+
+A polished UI with animations and visuals described above.
+
+README with instructions for customizing content (how to add projects, change hero text, swap Lottie file).
+
+Small script to export a resume PDF (or link to a downloadable resume.pdf in public/).
+
+Extra (nice-to-have)
+
+Dark/light animated theme transition.
+
+Tiny trailing cursor effect or custom cursor on desktop (optional, but toggleable).
+
+Analytics snippet placeholder (e.g., Plausible) and instructions to enable it.
+
+Build the site and show me:
+
+How to run locally on Replit.
+
+Where to edit the main content (bio, projects, social).
+
+How to deploy (Replit or Netlify/Vercel) — include the steps in README.
+
+Use clear, well-commented code and follow modern React best practices (functional components, hooks, composition). Prioritize performance and accessibility.
